@@ -21,47 +21,54 @@
 <body>
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: February 17, 2026</p>
+    <p class="updated">Last updated: September 16, 2026</p>
 
     <div class="highlight">
-      <p><strong>The short version:</strong> Your reminders stay on your device. We don't have accounts, we don't have servers, and we don't track you.</p>
+      <p><strong>The short version:</strong> Your saved reminder list is kept on your device. Voice input uses Apple Speech, and the resulting text is sent to OpenAI to understand your reminder. Our secure gateway runs on Cloudflare. Optional feedback goes to our Telegram inbox. We do not use advertising or cross-app tracking.</p>
     </div>
 
     <h2>1. What Recue Does</h2>
-    <p>Recue is a voice-powered reminder app. You speak, and we turn your words into reminders. Everything is stored locally on your device.</p>
+    <p>Recue turns spoken or manually entered tasks into reminders. No Recue account or sign-in is required. The secure-gateway data flow below applies when using version 1.6.4 or later; earlier versions may connect directly to OpenAI and Telegram instead of using that gateway.</p>
 
-    <h2>2. Data We Store</h2>
-    <p>All your reminders, settings, and preferences are stored <strong>locally on your device</strong> using AsyncStorage. We do not operate any servers or databases. We have no way to access your data.</p>
+    <h2>2. Data on Your Device</h2>
+    <p>Reminders, settings, and preferences are stored locally in the app. Device security storage also holds registration and recovery information used to authenticate requests. Temporary audio recordings may remain in the app's cache; Recue does not upload these recordings to its parser gateway or OpenAI.</p>
+    <p>If you enable calendar integration, reminder copies are added to your selected system calendar and may sync through your calendar provider. Local data may also be included in device backups, depending on your settings. Recue does not upload your full reminder library, contacts, or calendar to its parser.</p>
 
     <h2>3. Voice Processing</h2>
     <p>When you use the voice feature, your speech is processed as follows:</p>
     <ul>
-      <li><strong>Speech-to-text:</strong> Handled by your device's built-in speech recognition (Apple Speech). Audio does not leave your device for this step.</li>
-      <li><strong>Text parsing:</strong> The transcribed text is sent to OpenAI's API (GPT-4o-mini) to extract task details like time and description. OpenAI processes this data according to their <a href="https://openai.com/policies/api-data-usage-policies" target="_blank">API data usage policy</a> — API inputs are not used for training.</li>
+      <li><strong>Speech-to-text:</strong> Apple Speech converts audio into text. Depending on device capabilities, language, and system settings, processing may use Apple's servers; we do not guarantee that recognition stays on-device. See <a href="https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/">Apple's speech-processing privacy information</a>.</li>
+      <li><strong>Text parsing:</strong> The transcript, language, and date/time context are sent over HTTPS through our Cloudflare gateway to OpenAI's API to extract reminder details. Transcripts can include personal information you speak. Recue sends text, not microphone audio, to OpenAI.</li>
+      <li><strong>Saving:</strong> Recue processes the returned reminder details and saves confirmed or automatically saved reminders locally according to the app's existing save settings.</li>
     </ul>
-    <p>We do not store, log, or retain any voice data or transcripts on any server.</p>
+    <p>Our gateway does not persist or intentionally log transcripts or parser responses. OpenAI's default API policy does not use inputs or outputs for model training unless an organization opts in. Its abuse-monitoring logs may include content and are normally retained for up to 30 days, with possible longer retention for legal or security reasons. Disabling response storage does not eliminate that retention. See <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI's API data controls</a>; this policy does not claim zero data retention.</p>
 
-    <h2>4. Subscriptions</h2>
-    <p>Recue offers optional premium subscriptions managed through Apple's App Store and RevenueCat. Subscription purchases are processed by Apple. RevenueCat handles receipt validation and subscription status. We do not collect payment information directly. See <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat's Privacy Policy</a> for details.</p>
+    <h2>4. Secure Gateway and Security Records</h2>
+    <p>We operate a gateway and security database on Cloudflare to protect access to our services. Apple App Attest verifies requests from genuine app installations. Registration proofs are processed for verification; the gateway retains public-key records, hashed key identifiers, assertion counters, timestamps, and limited challenge/request metadata to prevent replay and abuse. It does not store your private attestation key.</p>
+    <p>Challenges expire after about two minutes, request-deduplication records after 24 hours, and ingress rate-limit buckets after one minute. Expired records are pruned during subsequent activity, so expiry is not a promise of immediate physical deletion. Registered public-key records have no automatic expiry. Cloudflare backups may retain earlier security metadata. These records do not contain reminders, transcripts, or feedback text.</p>
+    <p>Network providers necessarily process connection information such as IP addresses. Our application's rate-limit records use a keyed, rotating representation rather than storing raw IP addresses. Cloudflare may process infrastructure and security data under its own service policies. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>.</p>
 
-    <h2>5. Analytics & Tracking</h2>
-    <p>We do not use any analytics, tracking, or advertising SDKs. We do not collect usage data, device identifiers, or behavioral information.</p>
+    <h2>5. Optional Feedback</h2>
+    <p>When you submit feedback, the message you enter is sent through our gateway to a developer inbox on Telegram. Feedback is not sent to OpenAI, and your reminder library is not automatically attached. Please avoid including sensitive information that is unnecessary for your request.</p>
+    <p>The gateway does not persist or intentionally log feedback content. Delivered messages remain in Telegram separately from your local app data; there is no automatic message-deletion schedule in Recue. See <a href="https://telegram.org/privacy">Telegram's Privacy Policy</a>.</p>
 
-    <h2>6. No Accounts</h2>
-    <p>Recue does not require registration or sign-in. There are no accounts, no emails, and no personal information collected.</p>
+    <h2>6. Subscriptions and Identifiers</h2>
+    <p>Apple processes subscription purchases, and RevenueCat handles receipt validation and subscription status. RevenueCat may process an automatically generated customer identifier, purchase and entitlement information, and technical information such as device and operating-system details. Recue does not collect your payment-card information directly. See <a href="https://www.revenuecat.com/privacy/">RevenueCat's Privacy Policy</a>.</p>
+    <p>We do not use advertising or cross-app tracking. That does not mean no data is processed: subscription services and our security gateway use the operational information and identifiers described above. You may also voluntarily provide personal information in a transcript, feedback message, or support email.</p>
 
-    <h2>7. Data Deletion</h2>
-    <p>Since all data is stored locally on your device, you can delete it at any time by:</p>
+    <h2>7. Your Choices and Deletion</h2>
     <ul>
-      <li>Deleting individual reminders within the app</li>
-      <li>Uninstalling the app (removes all local data)</li>
+      <li>You can use manual entry instead of cloud-assisted voice parsing and manage microphone and speech-recognition permissions in iOS Settings.</li>
+      <li>You can delete reminders in Recue. Calendar copies and device backups are separate and may need to be managed through your calendar or backup settings.</li>
+      <li>Deleting a reminder or removing the app does not automatically erase provider-held records, delivered feedback, server security records, or information retained in device security storage and backups.</li>
+      <li>For privacy or deletion requests, contact us using the address below. We may need enough information to identify the relevant records; some security or legally required records may need to be retained.</li>
     </ul>
 
     <h2>8. Children's Privacy</h2>
-    <p>Recue does not knowingly collect information from children under 13. The app does not require any personal information to function.</p>
+    <p>Recue is not directed to children under 13. If you believe a child has provided personal information through our services, please contact us so we can investigate and address it.</p>
 
     <h2>9. Changes to This Policy</h2>
-    <p>If we update this policy, we'll post the new version here with an updated date. Continued use of the app means you accept the changes.</p>
+    <p>We will publish changes on this page and update the date above. This policy describes our data practices; it does not replace any permission that applicable law or platform rules require.</p>
 
     <h2>10. Contact</h2>
     <p>Questions about privacy? Reach us at <a href="mailto:support@recueapp.com">support@recueapp.com</a></p>
